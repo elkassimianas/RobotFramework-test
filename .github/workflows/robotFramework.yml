@@ -14,13 +14,13 @@ jobs:
     - name: Execute tests
       uses: joonvena/robotframework-docker-action@v1.0
       with:
-        path: ./tests
+        path: ./robotframeworktests/tests
     - name: Upload test results
       uses: actions/upload-artifact@v1
       if: always()
       with:
         name: reports
-        path: ./tests/reports
+        path: ./robotframeworktests/reports
 
   generate_report:
     if: always()
