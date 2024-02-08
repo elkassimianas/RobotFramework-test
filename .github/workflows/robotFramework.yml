@@ -18,13 +18,23 @@ jobs:
       with:
         python-version: 3.11.1
 
+    - name: Install ChromeDriver
+      run: |
+        CHROMEDRIVER_VERSION=$(curl -sS https://chromedriver.storage.googleapis.com/LATEST_RELEASE)
+        curl -O https://edgedl.me.gvt1.com/edgedl/chrome/chrome-for-testing/121.0.6167.85/linux64/chromedriver-linux64.zip
+        unzip chromedriver_linux64.zip -d /usr/local/bin
+
     - name: Install dependencies
       run: |
         pip install --upgrade pip
         pip install robotframework==6.0.2
         pip install robotframework-seleniumlibrary==6.2.0
 
+    - name: Print Chrome Version
+      run: google-chrome --version
+
     - name: Run Robot Framework tests
       run: |
         cd robotframework-tests/tests
-        robot .
+        robot . --outputdir reports
+        cat reports/log.html
