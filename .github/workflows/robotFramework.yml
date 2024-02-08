@@ -22,7 +22,13 @@ jobs:
       run: |
         CHROMEDRIVER_VERSION=$(curl -sS https://chromedriver.storage.googleapis.com/LATEST_RELEASE)
         wget https://edgedl.me.gvt1.com/edgedl/chrome/chrome-for-testing/121.0.6167.85/linux64/chromedriver-linux64.zip
-        unzip -d /usr/local/bin chromedriver_linux64.zip
+        unzip chromedriver_linux64.zip -d /usr/local/bin
+        chmod +x /usr/local/bin/chromedriver
+
+    - name: Install Chrome
+      run: |
+        sudo apt-get update
+        sudo apt-get install google-chrome-stable -y
 
     - name: Install dependencies
       run: |
