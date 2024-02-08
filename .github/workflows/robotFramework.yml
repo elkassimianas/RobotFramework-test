@@ -22,7 +22,7 @@ jobs:
       run: |
         CHROMEDRIVER_VERSION=$(curl -sS https://chromedriver.storage.googleapis.com/LATEST_RELEASE)
         wget https://edgedl.me.gvt1.com/edgedl/chrome/chrome-for-testing/121.0.6167.85/linux64/chromedriver-linux64.zip
-        unzip chromedriver_linux64.zip -d /usr/local/bin
+        unzip -d /usr/local/bin chromedriver_linux64.zip
 
     - name: Install dependencies
       run: |
