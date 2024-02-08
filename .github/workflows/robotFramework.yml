@@ -19,11 +19,7 @@ jobs:
         python-version: 3.11.1
 
     - name: Install ChromeDriver
-      run: |
-        CHROMEDRIVER_VERSION=$(curl -sS https://chromedriver.storage.googleapis.com/LATEST_RELEASE)
-        wget https://edgedl.me.gvt1.com/edgedl/chrome/chrome-for-testing/121.0.6167.85/linux64/chromedriver-linux64.zip
-        unzip chromedriver_linux64.zip -d /usr/local/bin
-        chmod +x /usr/local/bin/chromedriver
+      uses: browser-actions/setup-chromedriver@latest
 
     - name: Install Chrome
       run: |
