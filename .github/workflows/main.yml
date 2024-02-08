@@ -1,0 +1,30 @@
+name: Robot Framework Tests
+
+on:
+  push:
+    branches:
+      - dev
+
+jobs:
+  robot-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v2
+
+    - name: Set up Python
+      uses: actions/setup-python@v2
+      with:
+        python-version: 3.11.1
+
+    - name: Install dependencies
+      run: |
+        pip install --upgrade pip
+        pip install robotframework==6.0.2
+        pip install robotframework-seleniumlibrary==6.0.0
+
+    - name: Run Robot Framework tests
+      run: |
+        cd robotframework-tests/tests
+        robot .
