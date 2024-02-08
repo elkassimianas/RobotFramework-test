@@ -12,7 +12,8 @@ jobs:
     - name: Checkout code
       uses: actions/checkout@v2
     - name: Execute tests
-      uses: joonvena/robotframework-docker-action@v1.0
+      uses: joonvena/robotframework-docker-action@v1.1
+  
       with:
         path: ./robotframeworktests/tests
     - name: Upload test results
