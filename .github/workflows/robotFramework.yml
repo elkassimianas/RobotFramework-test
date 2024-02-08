@@ -6,25 +6,34 @@ on:
       - dev
 
 jobs:
-  robot-tests:
+  test:
     runs-on: ubuntu-latest
-
     steps:
     - name: Checkout code
       uses: actions/checkout@v2
-
-    - name: Set up Python
-      uses: actions/setup-python@v2
+    - name: Execute tests
+      uses: joonvena/robotframework-docker-action@v1.0
       with:
-        python-version: 3.11.1
+        path: ./robotframework-tests/tests
+    - name: Upload test results
+      uses: actions/upload-artifact@v1
+      if: always()
+      with:
+        name: reports
+        path: ./robotframework-tests/tests/reports
 
-    - name: Install dependencies
-      run: |
-        pip install --upgrade pip
-        pip install robotframework==6.0.2
-        pip install robotframework-seleniumlibrary==6.0.0
-
-    - name: Run Robot Framework tests
-      run: |
-        cd robotframework-tests/tests
-        robot .
+  generate_report:
+    if: always()
+    needs: [test] 
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v2
+    - name: Download reports
+      uses: actions/download-artifact@v1
+      with:
+        name: reports
+    - name: Send report to commit
+      uses: joonvena/robotframework-reporter-action@v2.3
+      with:
+        gh_access_token: ${{ secrets.GITHUB_TOKEN }}
