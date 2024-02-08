@@ -4,7 +4,7 @@ Library    Screenshot
 Resource    variables.robot
 
 *** Keywords ***
-Login
+Login Devis Home
     Open Browser    ${URL}    ${Browser}
     Wait Until Page Contains Element           //input[@type='email']
     Input Text    //input[@type='email']       ${CorrectEmail} 
