@@ -18,6 +18,11 @@ jobs:
       with:
         python-version: 3.11.1
 
+    - name: Set up Chrome
+      uses: browser-actions/setup-chrome@v1
+      with:
+        chrome-version: '121.0.6167.85'
+
     - name: Install chromedriver
       uses: nanasess/setup-chromedriver@v2
       with:
@@ -38,4 +43,4 @@ jobs:
     - name: Run Robot Framework tests
       run: |
         cd robotframework-tests/tests
-        robot .
+        robot --outputdir reports --variable BROWSER:headlesschrome .
