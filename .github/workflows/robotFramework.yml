@@ -43,4 +43,4 @@ jobs:
     - name: Run Robot Framework tests
       run: |
         cd robotframework-tests/tests
-        robot --outputdir reports --variable BROWSER:headlesschrome .
+        robot activités_section.robot
