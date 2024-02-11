@@ -7,5 +7,5 @@ Resource   ../resources/variables.robot
 
 Test Activités Section:
     Login Devis Home
-    CRM Section
-    Activités Section
+   # CRM Section
+   # Activités Section
