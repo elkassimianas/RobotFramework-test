@@ -5,7 +5,7 @@ Resource    variables.robot
 
 *** Keywords ***
 Login Devis Home
-    Open Browser    ${URL}    ${Browser}
+    Open Browser    ${URL}    ${Browser}    headlesschrome
     Wait Until Page Contains Element           //input[@type='email']
     Input Text    //input[@type='email']       ${CorrectEmail} 
     Input Text    //input[@type='password']    ${CorrectPassword}
