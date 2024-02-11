@@ -24,11 +24,12 @@ jobs:
 
     - name: Install chromedriver
       uses: nanasess/setup-chromedriver@v2
-    - run: |
-        chromedriver --url-base=/wd/hub --executable-path=/usr/bin/chromedriver
+
+    - name: Start ChromeDriver with explicit paths and logging
+      run: |
         export DISPLAY=:99
-        chromedriver --url-base=/wd/hub &
         sudo Xvfb -ac :99 -screen 0 1280x1024x24 > /dev/null 2>&1 & # optional
+        chromedriver --url-base=/wd/hub --executable-path=/usr/bin/chromedriver --verbose &
 
     - name: Install dependencies
       run: |
