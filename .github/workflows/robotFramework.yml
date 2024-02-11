@@ -38,5 +38,4 @@ jobs:
     - name: Run Robot Framework tests
       run: |
         cd robotframework-tests/tests
-        robot . --outputdir reports
-        cat reports/log.html
+        robot .
