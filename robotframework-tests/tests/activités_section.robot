@@ -8,4 +8,5 @@ Resource   ../resources/variables.robot
 
 Test Activités Section:
    Login Devis Home
+   Capture Page Screenshot
    Close Browser
