@@ -44,11 +44,6 @@ jobs:
     - name: Print Chrome Version
       run: google-chrome --version
 
-    - name: Run Robot Framework tests
-      run: |
-        cd robotframework-tests/tests
-        robot activités_section.robot
-
     - name: Upload Robot Framework artifacts
       uses: actions/upload-artifact@v2
       with:
@@ -57,5 +52,10 @@ jobs:
           /home/runner/work/RobotFramework-test/RobotFramework-test/robotframework-tests/tests/output.xml
           /home/runner/work/RobotFramework-test/RobotFramework-test/robotframework-tests/tests/log.html
           /home/runner/work/RobotFramework-test/RobotFramework-test/robotframework-tests/tests/report.html
+
+    - name: Run Robot Framework tests
+      run: |
+        cd robotframework-tests/tests
+        robot activités_section.robot
   
     
