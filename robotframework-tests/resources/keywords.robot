@@ -1,12 +1,13 @@
 *** Settings ***
 Library    SeleniumLibrary
 Library    Screenshot
-Resource    variables.robot
+Resource   variables.robot
 
 *** Keywords ***
 
 Login Devis Home
-    Open Browser    ${URL}    ${Browser}    headlesschrome
+    Open Browser    ${URL}    headlesschrome
+    Log ${URL}
     Sleep    10 seconds
     Wait Until Page Contains Element           //input[@type='email']
     Input Text    //input[@type='email']       ${CorrectEmail} 
