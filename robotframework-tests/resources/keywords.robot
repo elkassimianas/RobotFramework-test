@@ -7,10 +7,9 @@ Resource   variables.robot
 
 Login Devis Home
     Open Browser    ${URL}    headlesschrome
-    Sleep    5 seconds
     Wait Until Page Contains Element           //input[@type='email']
     Input Text    //input[@type='email']       ${CorrectEmail} 
-    Input Text    //input[@type='password']    ${CorrectPassword}
+    Input Password    //input[@type='password']    ${CorrectPassword}
     Click Button    //button[@type='submit']
     Wait Until Page Contains    Dashboard
 
@@ -42,10 +41,10 @@ Contacts & prospects Section
     Wait Until Page Contains Element    ${Contacts & prospects}
     Click Element                       ${Contacts & prospects}
     Wait Until Page Contains            Contacts & prospects
-    Input Text    id=table-search-input    ABDEL HAMLAT
+    Input Text    id=table-search-input    TEST CONTACT
     BuiltIn.Sleep    5s
     # Click on the element once it is visible
-    ${elements}=    Execute JavaScript    return [...document.querySelectorAll('a')].find(el => el.textContent.includes('ABDEL HAMLAT'));
+    ${elements}=    Execute JavaScript    return [...document.querySelectorAll('a')].find(el => el.textContent.includes('TEST CONTACT'));
     Click Element    ${elements}
     # Add other actions or verifications as needed
     Wait Until Page Contains    Détails
@@ -64,26 +63,26 @@ Contacts & prospects Section
     BuiltIn.Sleep    1s
     ######## Fill Prénom ########
     Wait Until Element Is Visible       ${Prenom du prospect}
-    Input Text                          ${Prenom du prospect}    AnasTest
+    Input Text    ${Prenom du prospect}    Test
     ######## Fill Nom ########
     # Wait until the field is visible
     Wait Until Element Is Visible       ${Nom du prospect}
-    Input Text                          ${Nom du prospect}    ElKassimiTest11
+    Input Text    ${Nom du prospect}    Contact
     ####### Fill Email #######
     # Wait until the field is visible
     Wait Until Element Is Visible       ${Email du prospect}
-    Input Text                          ${Email du prospect}    anas@flowdigitalTest.com
+    Input Text    ${Email du prospect}    test@example.invalid
     ####### Fill Téléphone #######
     # Wait until the field is visible
     Wait Until Element Is Visible       ${Téléphone du prospect}
-    Input Text                          ${Téléphone du prospect}    +33633561562
+    Input Text    ${Téléphone du prospect}    0000000000
     ####### Fill Provenance #######
     # Open the dropdown by clicking on the field
     Click Element                       ${Provenance}
     # Select the first option
     Execute JavaScript    document.querySelector("ul[role='listbox'] li[data-value='1']").click()
     ###### Fill Description #######
-    Input Text                          ${Description du prospect}    Automation Test
+    Input Text    ${Description du prospect}    Synthetic test record
     ###### Button Suivant #######
     Wait Until Page Contains Element    ${Button Suivant}
     Click Element                       ${Button Suivant}
@@ -111,9 +110,9 @@ Activités Section
     Wait Until Page Contains            Création d'une activité
     Wait Until Element Is Visible    xpath=//label[text()='Destinataire']
     BuiltIn.Sleep    2s
-    Input Text                        ${Destinater}   ElKassimiTest11
-    Wait Until Element Is Visible    xpath=//li[@role='option' and contains(text(), 'ElKassimiTest11')]
-    Click Element    xpath=//li[@role='option' and contains(text(), 'ElKassimiTest11')]
+    Input Text    ${Destinater}    TEST CONTACT
+    Wait Until Element Is Visible    xpath=//li[@role='option' and contains(text(), 'TEST CONTACT')]
+    Click Element    xpath=//li[@role='option' and contains(text(), 'TEST CONTACT')]
     BuiltIn.Sleep    1s
     Click Element    xpath=//button[contains(text(), 'Valider')]
     Wait Until Page Contains            Activités
